@@ -62,7 +62,9 @@ compute units.
 ## Quick Start
 
 1. Install Solana CLI: https://docs.solana.com/de/cli/install-solana-cli-tools
-2. Open Terminal: `cargo build-sbf & cargo test-sbf -- --nocapture`
+2. Open Terminal: `make build && make test`
+
+The Makefile pins the program to SBPF v0 (`--arch v0`) on newer Solana CLIs, which default to SBPF v3. The tests run the program in litesvm 0.2.x (Solana 1.18 runtime), which can't load v3 programs and fails with `InvalidAccountData`.
 
 
 ## Versions

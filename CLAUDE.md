@@ -10,10 +10,10 @@ Code VM is a Solana blockchain program written in Rust, purpose-built for paymen
 
 ```bash
 # Build the Solana BPF program
-cargo build-sbf
+make build
 
 # Run on-chain integration tests
-cargo test-sbf -- --nocapture
+make test
 
 # Generate IDL (requires Anchor, Bun.js, npm dependencies)
 make idl
@@ -22,6 +22,8 @@ make idl
 **Required versions:**
 - rustc 1.76.0
 - solana-cli 1.18.9
+
+With newer Solana CLIs (which default to SBPF v3), use `make build`/`make test` or pass `--arch v0` explicitly; litesvm 0.2.x in the tests only loads SBPF v0 programs and otherwise fails with `InvalidAccountData`.
 
 ## Architecture
 
